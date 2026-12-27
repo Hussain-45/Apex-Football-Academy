@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Apex Football Academy - Interactive UI/UX & Motion Layer (fx.css)
+   ========================================================================== */
+
+/* Top Scroll Progress Bar */
+.fx-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 10002;
+    background: transparent;
+    pointer-events: none;
+}
+
+.fx-scroll-progress-bar {
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--color-primary, #10b981), var(--color-accent, #39ff14));
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
+    will-change: transform;
+}
+
+/* Custom Dual-Layer Cursor (Desktop / Fine Pointer Only) */
+@media (pointer: fine) {
+    body.fx-cursor-enabled,
+    body.fx-cursor-enabled a,
+    body.fx-cursor-enabled button,
+    body.fx-cursor-enabled [role="button"],
+    body.fx-cursor-enabled input[type="submit"],
+    body.fx-cursor-enabled select {
+        cursor: none !important;
+    }
+
+    body.fx-cursor-enabled input[type="text"],
+    body.fx-cursor-enabled input[type="email"],
+    body.fx-cursor-enabled input[type="tel"],
+    body.fx-cursor-enabled input[type="number"],
+    body.fx-cursor-enabled textarea {
+        cursor: text !important;
+    }
+}
+
+.fx-cursor-dot,
+.fx-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100000;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    will-change: transform;
+}
+
+.fx-cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-accent, #39ff14);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.75);
+}
+
+.fx-cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(57, 255, 20, 0.55);
+    background: rgba(16, 185, 129, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        opacity 0.25s ease;
+}
+
+.fx-cursor-label {
+    font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #060c09;
+    opacity: 0;
+    transform: scale(0.75);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.fx-cursor-visible .fx-cursor-dot,
+.fx-cursor-visible .fx-cursor-ring {
+    opacity: 1;
+}
+
+.fx-cursor-ring.is-hover {
+    width: 54px;
+    height: 54px;
+    border-color: var(--color-accent, #39ff14);
+    background: rgba(57, 255, 20, 0.12);
+}
+
+.fx-cursor-ring.is-label {
+    width: 72px;
+    height: 72px;
+    border-color: var(--color-accent, #39ff14);
+    background: var(--color-accent, #39ff14);
+    box-shadow: 0 0 24px rgba(57, 255, 20, 0.4);
+}
+
+.fx-cursor-ring.is-label .fx-cursor-label {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.fx-cursor-dot.is-label {
+    opacity: 0 !important;
+}
+
+.fx-cursor-ring.is-down {
+    width: 28px;
+    height: 28px;
+    background: rgba(57, 255, 20, 0.25);
+}
+
+@media (pointer: coarse), (hover: none) {
+    .fx-cursor-dot,
+    .fx-cursor-ring {
+        display: none !important;
+    }
+}
+
+/* Global Click Burst Ring */
+.fx-click-burst {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent, #39ff14);
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%) scale(0.4);
+    animation: fxClickBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fxClickBurst {
+    0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.4);
+    }
+}
+
+/* Button / Element Click Ripple */
+.fx-ripple-host {
+    position: relative;
+    overflow: hidden;
+}
+
+.fx-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(57, 255, 20, 0.28) 55%, transparent 75%);
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    animation: fxRipple 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fxRipple {
+    0% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.8);
+    }
+}
+
+/* 3D Tilt + Dynamic Spotlight Card Glow */
+.fx-tilt-card {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.fx-tilt-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        340px circle at var(--fx-spot-x, 50%) var(--fx-spot-y, 50%),
+        rgba(57, 255, 20, 0.14),
+        rgba(16, 185, 129, 0.05) 45%,
+        transparent 70%
+    );
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.fx-tilt-card:hover::after {
+    opacity: 1;
+}
+
+/* Fly-to-Cart Animated Token */
+.fx-fly-dot {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-accent, #39ff14);
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.8);
+    pointer-events: none;
+    z-index: 100001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #060c09;
+    font-weight: 800;
+}
+
+/* Active Nav Link Underline Polish */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-primary, #10b981), var(--color-accent, #39ff14));
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.fx-active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+.nav-link.fx-active {
+    color: var(--color-accent, #39ff14) !important;
+}
+
+/* Keyboard Accessibility Focus Polish */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-accent, #39ff14);
+    outline-offset: 3px;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .fx-click-burst,
+    .fx-ripple,
+    .fx-cursor-dot,
+    .fx-cursor-ring,
+    .fx-fly-dot {
+        display: none !important;
+    }
+
+    .fx-tilt-card::after {
+        display: none !important;
+    }
+}
