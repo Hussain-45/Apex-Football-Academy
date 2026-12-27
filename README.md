@@ -2,6 +2,8 @@
 
 A high-fidelity, responsive multi-page website for **Apex Football Academy**, built with HTML, CSS, vanilla JavaScript, and **GSAP 3.15.1** for interactive motion and micro-interactions.
 
+**Live Demo:** [https://apex-football-academy-delta.vercel.app](https://apex-football-academy-delta.vercel.app)
+
 ## Features
 
 - **Multi-Page Academy Website**
